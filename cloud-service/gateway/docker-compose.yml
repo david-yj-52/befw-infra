@@ -22,6 +22,8 @@ services:
       CONFIG_PASSWORD: ${CONFIG_PASSWORD:-config-pass}
       SPRING_PROFILES_ACTIVE: docker
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in gateway/.env}
+      # /llm/** (Jetson Ollama) 호출에 필요한 X-LLM-Token 값
+      LLM_GATEWAY_TOKEN: ${LLM_GATEWAY_TOKEN:?Set LLM_GATEWAY_TOKEN in gateway/.env}
       # Config Server 를 반드시 로드해야 기동된다 (optional → fail-fast)
       SPRING_CLOUD_CONFIG_FAIL_FAST: "true"
     ports:
